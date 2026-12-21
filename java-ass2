@@ -1,0 +1,60 @@
+WEEK 2 – Java OOP (Object-Oriented Programming) ☕
+Focus: Learn how to design reusable, scalable, and modular code using OOP principles.
+I'll provide all 3 programs in simple Java code with Aim and Sample Output, suitable for your assignment.
+1. Student Class Implementation
+Aim: To create a Student class with attributes and methods to display student information.
+class Student {
+    int rollNo;
+    String name;
+    int age;
+    void display() {
+        System.out.println("Student Details");
+        System.out.println("Roll No: " + rollNo);
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.rollNo = 101;
+        s1.name = "Rubashri";
+        s1.age = 18;
+        s1.display();
+    }
+}
+Sample Output:
+Student Details
+Roll No: 101
+Name: Rubashri
+Age: 18
+2. Vehicle Inheritance Example
+Aim: To demonstrate inheritance and method overriding using Vehicle, Car, and Bike classes.
+class Vehicle {
+    void start() {
+        System.out.println("Vehicle is starting");
+    }
+}
+class Car extends Vehicle {
+    @Override
+    void start() {
+        System.out.println("Car starts with a key");
+    }
+}
+class Bike extends Vehicle {
+    @Override
+    void start() {
+        System.out.println("Bike starts with a button");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Vehicle v1 = new Car();
+        Vehicle v2 = new Bike();
+        v1.start();
+        v2.start();
+    }
+}
+Sample Output:
+Car starts with a key
+Bike starts with a button
