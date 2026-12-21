@@ -1,0 +1,160 @@
+Mini Project – Library Management System (OOP)
+Aim: To develop a Library Management System using OOP concepts such as inheritance, abstraction, and encapsulation.
+Features:
+1. Add Book
+2. Borrow Book
+3. Return Book
+4. Display Books
+5. Exit
+import java.util.ArrayList;
+import java.util.Scanner;
+abstract class User {
+    String name;
+    User(String name) {
+        this.name = name;
+    }
+    abstract void displayRole();
+}
+class Student extends User {
+    Student(String name) {
+        super(name);
+    }
+    void displayRole() {
+        System.out.println("User: " + name);
+        System.out.println("Role: Student");
+    }
+}
+class Book {
+    private String title;
+    private boolean available;
+    Book(String title) {
+        this.title = title;
+        this.available = true;
+    }
+    String getTitle() {
+        return title;
+    }
+    boolean isAvailable() {
+        return available;
+    }
+    void borrowBook() {
+        if (available) {
+            available = false;
+            System.out.println("Book borrowed successfully!");
+        } else {
+            System.out.println("Book is not available!");
+        }
+    }
+    void returnBook() {
+        if (!available) {
+            available = true;
+            System.out.println("Book returned successfully!");
+        } else {
+            System.out.println("Book was not borrowed.");
+        }
+    }
+    void display() {
+        System.out.println(title + " - " +
+            (available ? "Available" : "Borrowed"));
+    }
+}
+class Library {
+    ArrayList<Book> books = new ArrayList<>();
+    void addBook(Book book) {
+        books.add(book);
+        System.out.println("Book added successfully!");
+    }
+    Book findBook(String title) {
+        for (Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                return book;
+            }
+        }
+        return null;
+    }
+    void displayBooks() {
+        System.out.println("\nLibrary Books:");
+        for (Book book : books) {
+            book.display();
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Library library = new Library();
+        Student user = new Student("Rubashri");
+        user.displayRole();
+        int choice;
+        do {
+            System.out.println("\n--- LIBRARY MANAGEMENT ---");
+            System.out.println("1. Add Book");
+            System.out.println("2. Borrow Book");
+            System.out.println("3. Return Book");
+            System.out.println("4. Display Books");
+            System.out.println("5. Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter book name: ");
+                    String name = sc.nextLine();
+                    library.addBook(new Book(name));
+                    break;
+                case 2:
+                    System.out.print("Enter book name: ");
+                    name = sc.nextLine();
+                    Book b1 = library.findBook(name);
+                    if (b1 != null) {
+                        b1.borrowBook();
+                    } else {
+                        System.out.println("Book not found!");
+                    }
+                    break;
+                case 3:
+                    System.out.print("Enter book name: ");
+                    name = sc.nextLine();
+                    Book b2 = library.findBook(name);
+                    if (b2 != null) {
+                        b2.returnBook();
+                    } else {
+                        System.out.println("Book not found!");
+                    }
+                    break;
+                case 4:
+                    library.displayBooks();
+                    break;
+                case 5:
+                    System.out.println("Thank you!");
+                    break;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        } while (choice != 5);
+        sc.close();
+    }
+}
+Sample Output:
+User: Rubashri
+Role: Student
+--- LIBRARY MANAGEMENT ---
+1. Add Book
+2. Borrow Book
+3. Return Book
+4. Display Books
+5. Exit
+Enter choice: 1
+Enter book name: Java Programming
+Book added successfully!
+Enter choice: 4
+Library Books:
+Java Programming - Available
+Enter choice: 2
+Enter book name: Java Programming
+Book borrowed successfully!
+Enter choice: 4
+Library Books:
+Java Programming - Borrowed
+Enter choice: 5
+Thank you!
